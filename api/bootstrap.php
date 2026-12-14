@@ -11,7 +11,7 @@ function config(): array {
         $file = APP_ROOT . '/config.php';
         if (!is_file($file)) json_error('Nedostaje config.php. Kopiraj config.example.php u config.php i upiši podatke baze.', 500);
         $cfg = require $file;
-        $cfg += ['db_host' => 'localhost', 'uploads_dir' => APP_ROOT . '/uploads', 'image_max' => 1600, 'image_quality' => 82, 'debug' => false];
+        $cfg += ['db_host' => 'localhost', 'uploads_dir' => APP_ROOT . '/uploads', 'image_max' => 1600, 'image_quality' => 82, 'storage_limit_gb' => 10, 'debug' => false];
     }
     return $cfg;
 }

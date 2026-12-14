@@ -118,11 +118,9 @@ function legacy_to_data(array $files): array {
         }
         $status = !empty($r['ZAVRSEN']) ? 'PAID' : (!empty($r['U_OBRADI']) ? 'IN_PROGRESS' : 'WAITING');
         $notes = implode("\n", array_filter(array_map($clean, [$r['VOZILO_N'] ?? '', $r['SERVIS_N'] ?? '', $r['OPREMAOST'] ?? ''])));
-        $ep = (float)($r['OKVCENADEO'] ?? 0); $el = (float)($r['OKVCENAUSL'] ?? 0); $tot = (float)($r['KONCENA'] ?? 0);
         $wo[] = ['id' => count($wo) + 1, 'order_number' => trim((string)$r['BRNAL']), 'vehicle_id' => $vehId[$vk], 'customer_id' => $cid,
             'mileage' => $km, 'reported_problem' => $clean($r['OPIS_KVARA'] ?? ''), 'service_notes' => $notes === '' ? null : $notes,
-            'status' => $status, 'estimated_parts_price' => $ep, 'estimated_labour_price' => $el, 'estimated_total' => ($ep + $el) ?: null,
-            'parts_total' => 0, 'labour_total' => $tot, 'total' => $tot,
+            'status' => $status,
             'next_service_mileage' => ($r['SLEDSERVIS'] ?? 0) > 0 ? (int)$r['SLEDSERVIS'] : null, 'next_service_date' => null,
             'user_name' => null, 'created_at' => $date, 'updated_at' => $date];
     }

@@ -9,5 +9,6 @@ return [
     'uploads_dir' => __DIR__ . '/uploads',      // gde se čuvaju slike
     'image_max'   => 1600,                      // najveća dimenzija slike u px
     'image_quality' => 82,                      // JPEG kvalitet (0-100)
+    'storage_limit_gb' => 10,                   // prostor za slike (prikazuje se u Podešavanjima)
     'debug'       => false,                     // true prikazuje detalje grešaka (samo za testiranje)
 ];

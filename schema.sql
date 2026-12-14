@@ -71,12 +71,6 @@ CREATE TABLE IF NOT EXISTS work_orders (
   reported_problem TEXT NULL,
   service_notes TEXT NULL,
   status VARCHAR(255) NULL DEFAULT 'WAITING',
-  estimated_parts_price DECIMAL(12,2) NULL,
-  estimated_labour_price DECIMAL(12,2) NULL,
-  estimated_total DECIMAL(12,2) NULL,
-  parts_total DECIMAL(12,2) NULL,
-  labour_total DECIMAL(12,2) NULL,
-  total DECIMAL(12,2) NULL,
   next_service_mileage INT NULL,
   next_service_date DATETIME(3) NULL,
   user_name VARCHAR(255) NULL,
@@ -94,8 +88,6 @@ CREATE TABLE IF NOT EXISTS work_order_items (
   description TEXT NULL,
   code VARCHAR(255) NULL,
   quantity DECIMAL(12,3) NULL,
-  unit_price DECIMAL(12,2) NULL,
-  total DECIMAL(12,2) NULL,
   KEY work_order_id (work_order_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

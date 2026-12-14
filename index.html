@@ -179,32 +179,11 @@ table.t td.r,table.t th.r{text-align:right}
 .cp:hover{color:var(--ink);background:var(--line-2)}
 .cp.ok{color:var(--ok)}
 
-/* Analytics */
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tile span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
-.tile b{font-family:var(--display);font-size:clamp(19px,1.7vw,25px);white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;overflow-wrap:anywhere}
-.tile small{color:var(--ink-3);font-size:12px}
-.tile-link{text-align:left;cursor:pointer;font:inherit;color:inherit}.tile-link:hover{border-color:var(--red)}
-.tile.t-warn b{color:var(--warn)}.tile.t-ok b{color:var(--ok)}.tile.t-red b{color:var(--red)}
-.an-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.an-wide{grid-column:1/-1}
-.chart{width:100%;height:auto;display:block;font-family:var(--body)}
-.chart .bar.hov path{filter:brightness(.85)}
-.chart-tip{position:fixed;z-index:100;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.2)}
-.split{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;background:var(--panel)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.legend b{color:var(--ink)}
-.hbars{display:flex;flex-direction:column;gap:8px}
-.hb{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:13px}
-.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb div{height:12px}
-.hb i{display:block;height:100%;background:var(--red);border-radius:0 4px 4px 0;min-width:2px}
-.hb b{text-align:right;font-variant-numeric:tabular-nums}
-.hb.hov i{filter:brightness(.85)}
-@media (max-width:1180px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:860px){.an-grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-bottom{margin-top:0}}
+/* Storage */
+.meter{height:10px;border-radius:5px;background:var(--line-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:5px;min-width:2px}
+.meter.warn i{background:var(--warn)}.meter.full i{background:var(--red)}
+@media (max-width:860px){.nav-bottom{margin-top:0}}
 
 /* Dialog */
 dialog{border:0;border-radius:12px;padding:0;background:var(--panel);color:var(--ink);width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);box-shadow:0 30px 80px rgba(5,10,20,.35)}
@@ -314,8 +293,6 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s ?? "").toLowerCase().replace(/đ/g,"dj").normalize("NFD").replace(/[̀-ͯ]/g,"");
 const nf = new Intl.NumberFormat("sr-Latn-RS",{minimumFractionDigits:2,maximumFractionDigits:2});
-const moneyR = n => intf.format(Math.round(+n || 0)) + " RSD";
-const money = n => nf.format(+n || 0) + " RSD";
 const intf = new Intl.NumberFormat("sr-Latn-RS");
 const km = n => (n || n === 0) && n !== "" ? intf.format(+n) + " km" : "";
 const nowIso = () => new Date().toISOString();
@@ -350,7 +327,6 @@ const ICON = {
   customers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>',
   vehicles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11l2-5h12l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg>',
   logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>',
-  analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>',
   settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1z"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -395,13 +371,6 @@ const vehName = v => v ? [makeName(v.manufacturer_id), v.model].filter(Boolean).
 const orderCust = o => cust(o.customer_id ?? veh(o.vehicle_id)?.customer_id);
 const orderItems = (oid, type) => db.work_order_items.filter(i => i.work_order_id === oid && (!type || i.type === type));
 const orderImages = oid => db.work_order_images.filter(i => i.work_order_id === oid);
-function recalc(o){
-  const parts = orderItems(o.id,"PART"); const lab = orderItems(o.id,"LABOUR");
-  for (const p of parts) p.total = (+p.quantity || 0) * (+p.unit_price || 0);
-  o.parts_total = parts.reduce((s,p)=>s+(p.total||0),0);
-  o.labour_total = lab.reduce((s,p)=>s+(+p.total||0),0);
-  o.total = o.parts_total + o.labour_total;
-}
 function nextOrderNumber(){
   const max = db.work_orders.reduce((m,o)=>Math.max(m, parseInt(String(o.order_number).replace(/\D/g,""),10) || 0), 0);
   return String(max + 1).padStart(5,"0");
@@ -589,7 +558,7 @@ function render(){
     <aside class="side">
       <div class="brand"><img src="${logoSrc()}" alt="${esc(db.workshop.workshop_name)}"></div>
       <nav class="nav" aria-label="Glavni meni">
-        ${[["orders","Radni nalozi"],["customers","Mušterije"],["vehicles","Vozila"],["analytics","Analitika"]].map(navBtn).join("")}
+        ${[["orders","Radni nalozi"],["customers","Mušterije"],["vehicles","Vozila"]].map(navBtn).join("")}
       </nav>
       <nav class="nav nav-bottom" aria-label="Podešavanja">${navBtn(["settings","Podešavanja"])}<button id="logout" title="Odjava">${ICON.logout}<span>Odjava</span></button></nav>
       <div class="savebox" id="savebox"></div>
@@ -599,7 +568,7 @@ function render(){
   $$("[data-nav]").forEach(b => b.onclick = () => go(b.dataset.nav));
   $("#logout").onclick = logout;
   renderSave();
-  const views = {orders:viewOrders, order:viewOrder, customers:viewCustomers, customer:viewCustomer, vehicles:viewVehicles, vehicle:viewVehicle, analytics:viewAnalytics, settings:viewSettings};
+  const views = {orders:viewOrders, order:viewOrder, customers:viewCustomers, customer:viewCustomer, vehicles:viewVehicles, vehicle:viewVehicle, settings:viewSettings};
   (views[ui.view] || viewOrders)($("#main"));
 }
 function navBtn([k,l]){ return `<button data-nav="${k}" class="${ui.view.startsWith(k.slice(0,4))?"on":""}" title="${l}">${ICON[k]}<span>${l}</span></button>`; }
@@ -687,7 +656,6 @@ function newOrderDialog(pre = {}){
       const v = veh(vId), t = nowIso();
       const o = { id: nextId(db.work_orders), order_number: nextOrderNumber(), vehicle_id: vId, customer_id: cId,
         mileage: v?.current_mileage ?? null, reported_problem:"", service_notes:"", status:"WAITING",
-        estimated_parts_price:0, estimated_labour_price:0, estimated_total:null, parts_total:0, labour_total:0, total:0,
         next_service_mileage:null, next_service_date:null, user_name: db.workshop.user_name || "", created_at:t, updated_at:t };
       db.work_orders.push(o); touch(); go("order",{orderId:o.id});
     }
@@ -776,7 +744,7 @@ function viewOrder(main){
     db.work_order_images = db.work_order_images.filter(i => i.work_order_id !== o.id);
     touch(); go("orders"); toast("Nalog obrisan");
   };
-  const addItem = type => { db.work_order_items.push({id:nextId(db.work_order_items), work_order_id:o.id, type, description:"", code:"", quantity:1, unit_price:null, total:0}); renderItems(o); const rows = $$(type==="PART"?"#parts tr":"#labs tr"); $("input", rows[rows.length-1])?.focus(); };
+  const addItem = type => { db.work_order_items.push({id:nextId(db.work_order_items), work_order_id:o.id, type, description:"", code:"", quantity:1}); renderItems(o); const rows = $$(type==="PART"?"#parts tr":"#labs tr"); $("input", rows[rows.length-1])?.focus(); };
   $("#add-part").onclick = () => addItem("PART");
   $("#add-lab").onclick = () => addItem("LABOUR");
   renderItems(o); renderPhotos(o);
@@ -787,7 +755,6 @@ function viewOrder(main){
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addImages(o, [...e.dataTransfer.files].filter(f=>f.type.startsWith("image/"))); };
 }
 function renderItems(o){
-  recalc(o);
   const parts = orderItems(o.id,"PART"), labs = orderItems(o.id,"LABOUR");
   $("#parts").innerHTML = parts.map(p => `<tr data-id="${p.id}">
     <td><input class="i" data-k="description" value="${esc(p.description)}" placeholder="npr. Filter ulja"></td>
@@ -802,8 +769,8 @@ function renderItems(o){
       const it = byId(db.work_order_items, +tr.dataset.id);
       $$("input", tr).forEach(inp => inp.oninput = () => {
         const k = inp.dataset.k;
-        it[k] = ["quantity","unit_price","total"].includes(k) ? numOr(inp.value) : inp.value;
-        recalc(o); o.updated_at = nowIso();
+        it[k] = k === "quantity" ? numOr(inp.value) : inp.value;
+        o.updated_at = nowIso();
         touch();
       });
       $(".del", tr).onclick = () => { db.work_order_items = db.work_order_items.filter(x => x !== it); renderItems(o); touch(); };
@@ -1040,96 +1007,6 @@ function viewVehicle(main){
   };
 }
 
-/* ---------- Analytics ---------- */
-const MONTHS = ["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"];
-const PERIODS = [["month","Ovaj mesec"],["3m","Poslednja 3 meseca"],["year","Ova godina"],["12m","Poslednjih 12 meseci"],["all","Sve"]];
-function periodStart(p){
-  const d = new Date(); d.setHours(0,0,0,0); d.setDate(1);
-  if (p === "month") return d;
-  if (p === "3m"){ d.setMonth(d.getMonth()-2); return d; }
-  if (p === "year"){ d.setMonth(0); return d; }
-  if (p === "12m"){ d.setMonth(d.getMonth()-11); return d; }
-  return new Date(0);
-}
-function niceMax(v){ if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
-const short = n => n >= 1e6 ? nf.format(n/1e6).replace(/,00$/,"") + " mil" : n >= 1e3 ? intf.format(Math.round(n/1e3)) + " hilj." : intf.format(n);
-function barChart(data, {fmt = intf.format, axisFmt = short} = {}){
-  const W = 640, H = 220, L = 52, R = 8, T = 12, B = 26;
-  const max = niceMax(Math.max(...data.map(d => d.value)));
-  const bw = (W - L - R) / data.length, gap = Math.max(3, bw * .28);
-  const y = v => T + (H - T - B) * (1 - v / max);
-  let g = "";
-  for (let i = 0; i <= 4; i++){ const v = max * i / 4, yy = y(v);
-    g += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line-2)" stroke-width="1"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${esc(axisFmt(v))}</text>`; }
-  const bars = data.map((d, i) => {
-    const x = L + i * bw + gap / 2, w = bw - gap, top = y(d.value), h = (H - B) - top, r = Math.min(4, w / 2, h);
-    const path = h > 0 ? `M${x},${H-B} V${top+r} Q${x},${top} ${x+r},${top} H${x+w-r} Q${x+w},${top} ${x+w},${top+r} V${H-B} Z` : "";
-    return `<g class="bar" data-tip="${esc(d.tip || d.label + ": " + fmt(d.value))}">
-      <rect x="${L + i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent"/>
-      ${path ? `<path d="${path}" fill="${d.muted ? "var(--line)" : "var(--red)"}"/>` : ""}
-      <text x="${x + w/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${esc(d.label)}</text></g>`;
-  }).join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafikon">${g}<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--ink-3)" stroke-width="1"/>${bars}</svg>`;
-}
-function wireTips(root){
-  let tip = $("#chart-tip"); if (!tip){ tip = document.createElement("div"); tip.id = "chart-tip"; tip.className = "chart-tip"; tip.hidden = true; document.body.appendChild(tip); }
-  $$("[data-tip]", root).forEach(el => {
-    el.addEventListener("mousemove", e => { tip.textContent = el.dataset.tip; tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY - 36) + "px"; el.classList.add("hov"); });
-    el.addEventListener("mouseleave", () => { tip.hidden = true; el.classList.remove("hov"); });
-  });
-}
-/* Analitika prikazuje fiksne primer brojke, namerno nevezane za podatke aplikacije. */
-const MOCK_AN = {
-  rev:   [612400, 548900, 701300, 489700, 532100, 668400, 745200, 690800, 812500, 578300, 634900, 287600],
-  count: [16, 14, 19, 12, 15, 18, 21, 17, 22, 15, 17, 8],
-  partsShare: .62, open: 4, unpaid: 186400, unpaidN: 7,
-  makes: [["Renault",48],["VW",31],["Opel",24],["Peugeot",19],["Fiat",17],["Škoda",14],["Dacia",12],["Ostali",29]]
-};
-function viewAnalytics(main){
-  const p = ui.an || "12m";
-  const now = new Date(), months = [];
-  for (let i = 11; i >= 0; i--){ const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({label: MONTHS[d.getMonth()], year: d.getFullYear(), rev: MOCK_AN.rev[11-i], n: MOCK_AN.count[11-i]}); }
-  const take = p === "month" ? 1 : p === "3m" ? 3 : p === "year" ? now.getMonth() + 1 : 12;
-  const sel = months.slice(12 - take), scale = p === "all" ? 2.4 : 1;
-  const revenue = Math.round(sel.reduce((t,m) => t + m.rev, 0) * scale / 100) * 100;
-  const nOrders = Math.round(sel.reduce((t,m) => t + m.n, 0) * scale);
-  const parts = Math.round(revenue * MOCK_AN.partsShare / 100) * 100, labour = revenue - parts;
-  const openN = MOCK_AN.open, unpaid = MOCK_AN.unpaid, unpaidN = MOCK_AN.unpaidN;
-  const cur = months[11];
-  const revData = months.map(m => ({label:m.label, value:m.rev, tip:`${m.label} ${m.year}: ${moneyR(m.rev)}`, muted:m === cur}));
-  const cntData = months.map(m => ({label:m.label, value:m.n, tip:`${m.label} ${m.year}: ${m.n} ${m.n === 1 ? "nalog" : "naloga"}`, muted:m === cur}));
-  const mkTotal = MOCK_AN.makes.reduce((t,x) => t + x[1], 0);
-  const top = MOCK_AN.makes.map(([n,v]) => [n, Math.max(1, Math.round(v / mkTotal * nOrders))]);
-  const mkMax = Math.max(1, ...top.map(x => x[1]));
-  const done = {length: Math.max(0, nOrders - (take === 1 ? openN : 0))};
-  const priced = done;
-
-  main.innerHTML = `
-  <div class="head"><div><div class="eyebrow">Pregled poslovanja</div><h1>Analitika</h1></div>
-    <select class="i" id="an-p" style="width:auto">${PERIODS.map(([k,l])=>`<option value="${k}" ${k===p?"selected":""}>${l}</option>`).join("")}</select></div>
-  <div class="tiles">
-    <div class="tile t-ok"><span>Zarađeno</span><b>${moneyR(revenue)}</b><small>${done.length} naplaćenih naloga</small></div>
-    <div class="tile"><span>Prosečan nalog</span><b>${priced.length ? moneyR(revenue / priced.length) : "—"}</b><small>${priced.length ? "od naplaćenih naloga" : "nema naplaćenih naloga"}</small></div>
-    <div class="tile"><span>Broj naloga</span><b>${nOrders}</b><small>u izabranom periodu</small></div>
-    <div class="tile ${openN ? "t-warn" : ""}"><span>U toku</span><b>${openN}</b><small>otvoreni i u radu</small></div>
-    <div class="tile t-red"><span>Za naplatu</span><b>${moneyR(unpaid)}</b><small>${unpaidN} završenih naloga</small></div>
-  </div>
-  <div class="an-grid">
-    <section class="panel"><div class="ph"><h3>Zarađeno po mesecima</h3><span class="muted" style="font-size:12px">poslednjih 12 meseci · ${esc(cur.label)} je u toku</span></div><div class="pb">${barChart(revData, {fmt: money})}</div></section>
-    <section class="panel"><div class="ph"><h3>Broj naloga po mesecima</h3><span class="muted" style="font-size:12px">poslednjih 12 meseci</span></div><div class="pb">${barChart(cntData, {axisFmt: v => intf.format(v)})}</div></section>
-    <section class="panel"><div class="ph"><h3>Delovi i rad</h3><span class="muted" style="font-size:12px">udeo u zarađenom</span></div><div class="pb stack">
-      ${revenue ? `<div class="split"><div style="width:${parts/revenue*100}%;background:var(--navy)" data-tip="Delovi: ${moneyR(parts)}"></div><div style="width:${labour/revenue*100}%;background:var(--red)" data-tip="Rad: ${moneyR(labour)}"></div></div>
-      <div class="legend"><span><i style="background:var(--navy)"></i>Delovi <b>${moneyR(parts)}</b> · ${Math.round(parts/revenue*100)}%</span><span><i style="background:var(--red)"></i>Rad <b>${moneyR(labour)}</b> · ${Math.round(labour/revenue*100)}%</span></div>`
-      : `<p class="muted" style="margin:0">Nema iznosa u izabranom periodu.</p>`}
-    </div></section>
-    <section class="panel"><div class="ph"><h3>Najčešće marke</h3><span class="muted" style="font-size:12px">po broju naloga</span></div><div class="pb">
-      <div class="hbars">${top.map(([n,v]) => `<div class="hb" data-tip="${esc(n)}: ${v} naloga"><span>${esc(n)}</span><div><i style="width:${v/mkMax*100}%"></i></div><b>${v}</b></div>`).join("") || '<p class="muted" style="margin:0">Nema naloga u izabranom periodu.</p>'}</div>
-    </div></section>
-  </div>`;
-  $("#an-p").onchange = e => { ui.an = e.target.value; viewAnalytics(main); };
-  wireTips(main);
-}
-
 /* ---------- Settings ---------- */
 function viewSettings(main){
   const w = db.workshop;
@@ -1168,6 +1045,7 @@ function viewSettings(main){
       <div class="row"><button class="btn primary sm">Sačuvaj nalog</button><span id="acc-msg" class="muted" role="status"></span></div>
       <div class="row"><button type="button" class="btn ghost sm" id="acc-backup">Preuzmi rezervnu kopiju podataka (JSON)</button></div>
     </form></section>
+    <section class="panel"><div class="ph"><h3>Prostor za slike</h3></div><div class="pb stack" id="storage"><p class="muted" style="margin:0">Računam…</p></div></section>
     <section class="panel"><div class="ph"><h3>Proizvođači vozila</h3></div><div class="pb stack">
       <div class="row">${db.manufacturers.filter(m=>m.name!=="Proizvodjac").sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<span class="chip" style="cursor:default">${esc(m.name)}</span>`).join("")}</div>
       <form class="row" id="mk-form"><input class="i" id="mk-name" placeholder="Novi proizvođač" style="max-width:240px"><button class="btn sm">Dodaj</button></form>
@@ -1201,14 +1079,26 @@ function viewSettings(main){
     msg.style.color = "var(--ok)"; msg.textContent = nw ? "Šifra je promenjena." : "Email je sačuvan.";
   };
   $("#acc-backup").onclick = downloadJson;
+  renderStorage();
   $("#mk-form").onsubmit = e => { e.preventDefault(); const n = $("#mk-name").value.trim(); if (!n) return;
     if (db.manufacturers.some(m => norm(m.name) === norm(n))) return toast("Taj proizvođač već postoji.");
     db.manufacturers.push({id:nextId(db.manufacturers), name:n, created_at:nowIso()}); touch(); render(); };
 }
 
+const fmtBytes = b => b >= 1024 ** 3 ? nf.format(b / 1024 ** 3) + " GB" : b >= 1024 ** 2 ? nf.format(b / 1024 ** 2) + " MB" : intf.format(Math.round(b / 1024)) + " KB";
+async function renderStorage(){
+  const el = $("#storage"); if (!el) return;
+  try{
+    const s = await api("storage.php"); if (!$("#storage")) return;
+    const pct = s.limit ? Math.min(100, s.bytes / s.limit * 100) : 0;
+    el.innerHTML = `<div class="row" style="justify-content:space-between"><b>${fmtBytes(s.bytes)} od ${fmtBytes(s.limit)}</b><span class="muted">${nf.format(pct)}%</span></div>
+      <div class="meter ${pct >= 95 ? "full" : pct >= 80 ? "warn" : ""}"><i style="width:${pct}%"></i></div>
+      <p class="muted" style="margin:0">${intf.format(s.files)} ${s.files % 10 >= 2 && s.files % 10 <= 4 && (s.files % 100 < 12 || s.files % 100 > 14) ? "slike" : "slika"} · slobodno još ${fmtBytes(Math.max(0, s.limit - s.bytes))}</p>`;
+  }catch(e){ el.innerHTML = `<p class="muted" style="margin:0">Zauzeće nije dostupno: ${esc(e.message)}</p>`; }
+}
 const previewOrders = () => [...db.work_orders].sort((a,b)=>(b.created_at||"").localeCompare(a.created_at||"")).slice(0, 30);
 const SAMPLE_ORDER = {id:-1, order_number:"00001", vehicle_id:null, mileage:185000, next_service_mileage:200000, status:"WAITING",
-  reported_problem:"REDOVAN SERVIS\nZAMENA ZUPČASTOG KAIŠA\nKOMPJUTER TEST", service_notes:"Primer naloga za pregled izgleda", estimated_total:25000, created_at:nowIso(), user_name:""};
+  reported_problem:"REDOVAN SERVIS\nZAMENA ZUPČASTOG KAIŠA\nKOMPJUTER TEST", service_notes:"Primer naloga za pregled izgleda", created_at:nowIso(), user_name:""};
 function previewOrder(){ const id = +($("#pv-order")?.value || 0); return byId(db.work_orders, id) || SAMPLE_ORDER; }
 let pvRO = null;
 function renderPreview(){
@@ -1224,7 +1114,6 @@ function renderPreview(){
 function orderDocHtml(o){
   const w = db.workshop, v = veh(o.vehicle_id) || {}, c = orderCust(o);
   const parts = orderItems(o.id,"PART").filter(p=>p.description), labs = orderItems(o.id,"LABOUR").filter(p=>p.description);
-  recalc(o);
   const contact = [w.address, w.phone && "tel. " + w.phone, w.email].filter(Boolean).join(" · ");
   const legal = [w.pib && "PIB " + w.pib, w.mb && "MB " + w.mb, w.account && "TR " + w.account].filter(Boolean).join(" · ");
   const itemsHtml = w.pdf_show_items && (parts.length || labs.length) ? `

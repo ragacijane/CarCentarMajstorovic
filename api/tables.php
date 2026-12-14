@@ -21,14 +21,12 @@ const TABLES = [
     'work_orders' => [
         'id' => 'int', 'order_number' => 'str', 'vehicle_id' => 'int', 'customer_id' => 'int', 'mileage' => 'int',
         'reported_problem' => 'text', 'service_notes' => 'text', 'status' => 'str',
-        'estimated_parts_price' => 'num', 'estimated_labour_price' => 'num', 'estimated_total' => 'num',
-        'parts_total' => 'num', 'labour_total' => 'num', 'total' => 'num',
         'next_service_mileage' => 'int', 'next_service_date' => 'dt', 'user_name' => 'str',
         'created_at' => 'dt', 'updated_at' => 'dt',
     ],
     'work_order_items' => [
         'id' => 'int', 'work_order_id' => 'int', 'type' => 'str', 'description' => 'text', 'code' => 'str',
-        'quantity' => 'num', 'unit_price' => 'num', 'total' => 'num',
+        'quantity' => 'num',
     ],
     'work_order_images' => ['id' => 'int', 'work_order_id' => 'int', 'name' => 'str', 'path' => 'str', 'created_at' => 'dt'],
 ];
