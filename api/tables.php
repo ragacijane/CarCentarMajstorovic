@@ -20,7 +20,7 @@ const TABLES = [
     ],
     'work_orders' => [
         'id' => 'int', 'order_number' => 'str', 'vehicle_id' => 'int', 'customer_id' => 'int', 'mileage' => 'int',
-        'reported_problem' => 'text', 'service_notes' => 'text', 'status' => 'str',
+        'reported_problem' => 'text', 'service_notes' => 'text', 'status' => 'status',
         'next_service_mileage' => 'int', 'next_service_date' => 'dt', 'user_name' => 'str',
         'created_at' => 'dt', 'updated_at' => 'dt',
     ],
@@ -45,6 +45,7 @@ function to_db(string $type, $v) {
         case 'num': return is_numeric($v) ? (string)$v : null;
         case 'dt':  return iso_to_db($v);
         case 'sb':  return $v === false ? null : ($v === true ? 'da' : mb_substr((string)$v, 0, 100));
+        case 'status': return $v === 'PAID' ? 'COMPLETED' : (is_scalar($v) ? mb_substr((string)$v, 0, 255) : null);
         case 'str': return is_scalar($v) ? mb_substr((string)$v, 0, 255) : null;
         default:    return is_scalar($v) ? (string)$v : null;
     }

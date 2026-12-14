@@ -116,7 +116,7 @@ function legacy_to_data(array $files): array {
             foreach ($vehData as $k => $val) if ($val !== null && $val !== false && $val !== '') $v[$k] = $val;
             unset($v);
         }
-        $status = !empty($r['ZAVRSEN']) ? 'PAID' : (!empty($r['U_OBRADI']) ? 'IN_PROGRESS' : 'WAITING');
+        $status = !empty($r['ZAVRSEN']) ? 'COMPLETED' : (!empty($r['U_OBRADI']) ? 'IN_PROGRESS' : 'WAITING');
         $notes = implode("\n", array_filter(array_map($clean, [$r['VOZILO_N'] ?? '', $r['SERVIS_N'] ?? '', $r['OPREMAOST'] ?? ''])));
         $wo[] = ['id' => count($wo) + 1, 'order_number' => trim((string)$r['BRNAL']), 'vehicle_id' => $vehId[$vk], 'customer_id' => $cid,
             'mileage' => $km, 'reported_problem' => $clean($r['OPIS_KVARA'] ?? ''), 'service_notes' => $notes === '' ? null : $notes,
