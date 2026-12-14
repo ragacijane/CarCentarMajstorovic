@@ -1,0 +1,3 @@
+<FilesMatch "^(bootstrap|tables|legacy_dbf)\.php$">
+  Require all denied
+</FilesMatch>

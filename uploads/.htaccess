@@ -1,0 +1,3 @@
+# Slike se ne služe direktno, već preko api/file.php (samo za prijavljene).
+# Ovo ujedno sprečava pokretanje bilo kakvih skripti iz ovog foldera.
+Require all denied

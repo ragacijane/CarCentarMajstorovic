@@ -1,2 +1,5 @@
 servis-podaci.json
 *.zip
+config.php
+uploads/*
+!uploads/.htaccess
