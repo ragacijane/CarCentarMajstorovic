@@ -1,0 +1,38 @@
+name: Deploy na hosting (FTP)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Šalje samo izmenjene fajlove (stanje čuva u .ftp-deploy-sync-state.json na serveru).
+      # Nikad ne dira config.php, uploads/, install.php ni git fajlove.
+      - uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            config.php
+            uploads/**
+            install.php
+            servis-podaci.json
+            README.md
+            **/*.zip
